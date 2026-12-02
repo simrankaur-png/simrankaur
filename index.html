@@ -1,445 +1,819 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simi Kaur | Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simran Kaur | Marketing &amp; Business Analytics</title>
+<meta name="description" content="Simran Kaur is a coffee nerd, cloud watcher and MS Business Analytics student at the University of Washington, learning to turn data into things that make a customer's day easier.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c6d47a'/%3E%3Cpath d='M18 42a9 9 0 0 1 2-17.7A12 12 0 0 1 43 27a8 8 0 0 1 1 15z' fill='%23fdf9ec' stroke='%23263a24' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#c6d47a;
+  --sage-deep:#8da043;
+  --sage-pale:#e7eec3;
+  --forest:#263a24;
+  --ink:#263a24;
+  --ink-soft:#4a5c46;
+  --cream:#fdf9ec;
+  --blush:#f8e0d6;
+  --rose:#d98a86;
+  --blue-hour:#14203d;
+  --blue-hour-2:#27407a;
+  --overcast:#5d6674;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hand:'Caveat', 'Segoe Script', cursive;
+  --scallop:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.65;
+  color:var(--ink);
+  background-color:#e9ecc9;
+  background-image:url("assets/floral-bg.jpg");
+  background-size:750px auto;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+em{font-style:italic}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cream);padding:8px 14px;border-radius:999px;z-index:100}
+.skip:focus{left:12px}
 
-  <style>
-    :root {
-      --sage: #7c8b70;
-      --dark-sage: #465743;
-      --cream: #fbf8ef;
-      --pink: #d99b9b;
-      --ink: #393c32;
-      --muted: #77786d;
-    }
+/* ---------- nav ---------- */
+.nav{position:sticky;top:10px;z-index:50;width:min(1140px,calc(100% - 24px));margin:12px auto 0}
+.nav-inner{
+  display:flex;align-items:center;gap:8px;justify-content:space-between;
+  background:var(--cream);border:2px solid var(--ink);border-radius:999px;
+  padding:6px 8px 6px 20px;box-shadow:4px 4px 0 var(--ink);
+}
+.brand{font-family:var(--serif);font-weight:600;font-size:20px;text-decoration:none;white-space:nowrap}
+.brand span{font-style:italic;color:var(--sage-deep)}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{
+  text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:999px;white-space:nowrap;
+  transition:background .2s;
+}
+.links a:hover{background:var(--sage-pale)}
+.links a.active{background:var(--forest);color:var(--cream)}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* ---------- page + scalloped bands ---------- */
+.paper{width:min(1140px,calc(100% - 24px));margin:44px auto 56px}
+.band{
+  --c:var(--cream);
+  position:relative;background:var(--c);
+  padding:92px clamp(20px,5vw,64px) 100px;
+}
+.band::before{ /* scalloped top edge */
+  content:"";position:absolute;left:0;right:0;top:calc(var(--scallop) * -1 + 1px);height:var(--scallop);
+  background:radial-gradient(circle at 50% 100%, var(--c) calc(var(--scallop) - .8px), transparent var(--scallop)) 0 0 / calc(var(--scallop)*2) var(--scallop) repeat-x;
+  pointer-events:none;
+}
+.band::after{ /* stitched hem under the scallops */
+  content:"";position:absolute;left:18px;right:18px;top:10px;
+  border-top:2px dashed var(--stitch,rgba(38,58,36,.28));pointer-events:none;
+}
+.band.last{padding-bottom:70px}
+.band.last .tail{
+  position:absolute;left:0;right:0;bottom:calc(var(--scallop) * -1 + 1px);height:var(--scallop);
+  background:radial-gradient(circle at 50% 0, var(--c) calc(var(--scallop) - .8px), transparent var(--scallop)) 0 0 / calc(var(--scallop)*2) var(--scallop) repeat-x;
+}
+.band-hero{--c:var(--cream);padding-top:72px;overflow:visible}
+.band-about{--c:var(--blush);--stitch:rgba(168,84,80,.35)}
+.band-work{--c:var(--sage-pale);--stitch:rgba(77,98,40,.4)}
+.band-exp{--c:var(--cream)}
+.band-love{--c:var(--blue-hour);--stitch:rgba(220,230,255,.35);color:#e9eeff;
+  background:linear-gradient(180deg,#0f1a33 0%, #1a2b52 55%, #27407a 100%);--c:#0f1a33}
+.band-love::before{background:radial-gradient(circle at 50% 100%, #0f1a33 calc(var(--scallop) - .8px), transparent var(--scallop)) 0 0 / calc(var(--scallop)*2) var(--scallop) repeat-x}
+.band-contact{--c:var(--blush);--stitch:rgba(168,84,80,.35)}
+.band-foot{--c:var(--forest);color:var(--cream);padding:70px clamp(20px,5vw,64px) 54px;--stitch:rgba(253,249,236,.35)}
 
-    html {
-      scroll-behavior: smooth;
-    }
+.eyebrow{
+  display:inline-block;font-family:var(--hand);font-weight:700;font-size:26px;line-height:1;
+  color:var(--rose);transform:rotate(-2deg);margin-bottom:10px;
+}
+.band-love .eyebrow{color:#9fb7ff}
+.sec-title{font-size:clamp(34px,5vw,56px);margin-bottom:14px}
+.sec-title em{color:var(--sage-deep);font-weight:500}
+.band-about .sec-title em{color:#b45a56}
+.band-love .sec-title em{color:#a9c0ff}
+.sec-lede{font-size:19px;max-width:620px;color:var(--ink-soft);margin-bottom:40px}
+.band-love .sec-lede{color:#c8d3f2}
 
-    body {
-      background-color: #e9eadf;
-      background-image: url("floral-background.jpg");
-      background-repeat: repeat;
-      background-size: 420px auto;
-      color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.7;
-      padding: 35px 18px;
-    }
+/* ---------- hero ---------- */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;width:150px;height:46px;background:#dbe3ee;border-radius:46px;opacity:.85;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:62px;height:62px;top:-28px;left:24px}
+.cloud::after{width:80px;height:80px;top:-42px;left:66px}
+.cloud.c1{top:7%;left:-200px;animation-duration:95s;transform:scale(1.1)}
+.cloud.c2{top:42%;left:-200px;animation-duration:130s;animation-delay:-60s;transform:scale(.7);opacity:.6}
+.cloud.c3{top:78%;left:-200px;animation-duration:110s;animation-delay:-25s;transform:scale(.9);opacity:.65}
+@keyframes drift{from{translate:0 0}to{translate:calc(100vw + 420px) 0}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(52px,9vw,112px);letter-spacing:-.03em;margin:4px 0 22px}
+.hero h1 em{font-weight:400;color:var(--sage-deep)}
+.hero .lede{font-size:clamp(18px,2.1vw,21px);max-width:560px;margin-bottom:28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.facts li{border:2px dashed var(--sage-deep);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px;background:rgba(198,212,122,.18)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;
+  padding:13px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--forest);color:var(--cream);
+  box-shadow:4px 4px 0 var(--rose);transition:transform .15s, box-shadow .15s;cursor:pointer;font-family:var(--sans)
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rose)}
+.btn.alt{background:var(--cream);color:var(--ink);box-shadow:4px 4px 0 var(--sage-deep)}
+.btn.alt:hover{box-shadow:6px 6px 0 var(--sage-deep)}
+.arch{
+  position:relative;justify-self:center;width:min(340px,100%);
+  background:var(--cream);padding:12px;border:2px solid var(--ink);border-radius:999px 999px 28px 28px;
+  box-shadow:8px 8px 0 var(--sage);transform:rotate(2deg);
+}
+.arch img{width:100%;height:auto;aspect-ratio:3/4.1;object-fit:cover;border-radius:999px 999px 18px 18px}
+.arch .note{
+  position:absolute;left:-26px;bottom:34px;transform:rotate(-5deg);
+  background:var(--blush);border:2px solid var(--ink);border-radius:14px;padding:6px 14px;
+  font-family:var(--hand);font-size:23px;line-height:1.1;box-shadow:3px 3px 0 var(--ink)
+}
 
-    .site {
-      max-width: 1100px;
-      margin: 0 auto;
-      background: var(--cream);
-      border: 1px solid #d8d9c9;
-      box-shadow: 0 12px 40px rgba(53, 62, 44, 0.12);
-    }
+/* ---------- expandable tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;align-items:start}
+.stack{display:grid;gap:26px}
+.tile{
+  background:var(--cream);border:2px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);
+  transition:transform .2s, box-shadow .2s;position:relative;
+}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.tile-head{
+  width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;text-align:left;
+  padding:22px 24px;background:none;border:0;font:inherit;color:inherit;cursor:pointer;border-radius:22px
+}
+.tile-num{font-family:var(--hand);font-weight:700;font-size:30px;color:var(--rose);line-height:1;min-width:34px}
+.tile-title{font-family:var(--serif);font-weight:600;font-size:clamp(21px,2.4vw,26px);line-height:1.15;display:block}
+.tile-teaser{display:block;font-size:15.5px;color:var(--ink-soft);margin-top:5px;line-height:1.45}
+.plus{width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;position:relative;flex:none;background:var(--sage);transition:transform .35s, background .2s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;background:var(--ink);transform:translate(-50%,-50%);border-radius:2px;transition:transform .35s}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.tile.open .plus{background:var(--rose);transform:rotate(180deg)}
+.tile.open .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.tile-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,.7,.2,1)}
+.tile.open .tile-body{grid-template-rows:1fr}
+.tile-clip{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .5s}
+.tile.open .tile-clip{visibility:visible;transition-delay:0s}
+.tile-in{padding:0 24px 26px;border-top:2px dashed rgba(38,58,36,.25);margin:0 24px;padding:20px 0 26px}
+.tile-in p:last-child{margin-bottom:0}
+.tile-in h4{font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sage-deep);margin:22px 0 6px}
+.tile-in h4:first-child{margin-top:0}
+.tile-in ul{margin:0 0 .6em;padding-left:1.15em}
+.tile-in li{margin-bottom:.45em}
+.tile-in li::marker{color:var(--rose)}
+.tile-in .inline-link{font-weight:700;text-decoration-color:var(--rose);text-decoration-thickness:2px;text-underline-offset:3px}
 
-    header {
-      padding: 25px 7%;
-      border-bottom: 1px solid #e5e2d5;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+/* project tiles */
+.proj .tile-head{grid-template-columns:auto 1fr auto;align-items:center;padding:26px 28px}
+.proj .bignum{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,68px);line-height:.9;color:var(--forest);letter-spacing:-.03em;min-width:2.4ch;text-align:center}
+.proj .bignum small{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px;letter-spacing:.1em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--sage);border:1.5px solid var(--ink)}
+.tag.pink{background:var(--blush)}
+.proj .tile-in{margin:0 28px}
+.proj-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+.shots{display:grid;gap:12px}
+.shot{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;padding:0;display:block;width:100%;box-shadow:3px 3px 0 var(--sage)}
+.shot img{width:100%;height:auto;transition:transform .4s}
+.shot:hover img{transform:scale(1.03)}
+.shots-label{font-family:var(--hand);font-size:22px;color:var(--ink-soft);margin:0 0 -2px}
+.pull{
+  background:var(--blush);border:2px solid var(--ink);border-radius:16px;padding:14px 18px;margin:20px 0 4px;
+  font-family:var(--serif);font-size:19px;line-height:1.35;font-style:italic
+}
+.deck{margin-top:22px}
+.btn.small{padding:9px 18px;font-size:14.5px;box-shadow:3px 3px 0 var(--rose)}
 
-    .logo {
-      font-family: "Playfair Display", serif;
-      font-size: 25px;
-      color: var(--dark-sage);
-      text-decoration: none;
-    }
+/* experience */
+.job .tile-head{grid-template-columns:1fr auto}
+.job .when{display:inline-block;font-family:var(--hand);font-size:23px;color:var(--rose);margin-right:10px;font-weight:700}
+.job .where{font-weight:600;color:var(--ink-soft);font-size:15.5px}
+.toolbox{margin-top:54px}
+.toolbox h3{font-size:30px;margin-bottom:6px}
+.toolbox h3 em{color:var(--sage-deep);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:600;font-size:15px;box-shadow:3px 3px 0 var(--sage)}
+.chip small{font-weight:500;color:var(--ink-soft);margin-left:4px}
+.chip.p{background:var(--blush);box-shadow:3px 3px 0 var(--rose)}
+.toolbox .group{margin-top:20px}
+.toolbox .group-label{font-family:var(--hand);font-size:24px;color:var(--ink-soft);display:block}
 
-    nav {
-      display: flex;
-      gap: 26px;
-      flex-wrap: wrap;
-    }
+/* things I love */
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.9}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.4)}}
+.love-wrap{position:relative}
+.bluehour{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,60px);align-items:center;margin-bottom:64px
+}
+.bluehour .words h3{font-size:clamp(30px,4vw,44px);margin-bottom:16px;color:#fff}
+.bluehour .words h3 em{color:#a9c0ff;font-weight:400}
+.bluehour p{font-size:18.5px;line-height:1.75;color:#d9e1fa}
+.polaroid{
+  background:#f4f1e8;color:var(--ink);padding:10px 10px 12px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);
+  cursor:zoom-in;border:0;display:block;width:100%;text-align:left;font:inherit;break-inside:avoid;margin:0 0 22px;transition:transform .25s
+}
+.polaroid:hover{transform:rotate(0) scale(1.02)!important}
+.polaroid img{width:100%;border-radius:6px}
+.polaroid figcaption,.polaroid .cap{font-family:var(--hand);font-size:22px;line-height:1.1;padding:10px 4px 0;display:block;color:#33402f}
+.polaroid.arch-top img{border-radius:999px 999px 6px 6px}
+.polaroid.mine .cap::after{content:" ·  my photo";font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.collage{column-count:3;column-gap:22px}
+.collage .polaroid:nth-child(3n+1){transform:rotate(-1.6deg)}
+.collage .polaroid:nth-child(3n+2){transform:rotate(1.2deg)}
+.collage .polaroid:nth-child(3n){transform:rotate(-.6deg)}
+.bluehour .polaroid{transform:rotate(1.5deg);max-width:520px;justify-self:end}
+.say{font-family:var(--serif);font-size:clamp(24px,3vw,34px);font-style:italic;line-height:1.3;max-width:760px;margin:0 0 54px;color:#fff}
+.say b{font-weight:500;color:#a9c0ff}
 
-    nav a {
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,60px);align-items:center}
+.contact-grid p{font-size:19px;max-width:560px}
+.contact-links{display:grid;gap:14px}
+.contact-links a{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;
+  background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:16px 20px;font-weight:700;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .15s, box-shadow .15s
+}
+.contact-links a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.contact-links small{display:block;font-weight:500;color:var(--ink-soft);font-size:14px}
+.contact-links .go{font-size:22px}
+.band-foot p{margin:0;text-align:center;font-family:var(--hand);font-size:26px;opacity:.95}
+.band-foot small{display:block;text-align:center;margin-top:8px;font-size:13.5px;opacity:.7}
 
-    nav a:hover {
-      color: var(--pink);
-    }
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh;overflow:visible}
+dialog::backdrop{background:rgba(10,16,30,.82);backdrop-filter:blur(3px)}
+.lb{background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:12px;box-shadow:8px 8px 0 var(--sage);position:relative}
+.lb img{max-height:78vh;width:auto;max-width:100%;margin:0 auto;border-radius:10px}
+.lb p{font-family:var(--hand);font-size:24px;text-align:center;margin:10px 0 2px;color:var(--ink)}
+.lb button{position:absolute;right:-12px;top:-14px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--rose);font-size:20px;font-weight:700;cursor:pointer;color:var(--ink)}
 
-    .hero {
-      padding: 85px 9%;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 55px;
-    }
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
 
-    .eyebrow {
-      color: var(--sage);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    h1, h2, h3 {
-      font-family: "Playfair Display", serif;
-      font-weight: 500;
-      line-height: 1.2;
-    }
-
-    h1 {
-      font-size: clamp(44px, 6vw, 70px);
-      color: var(--dark-sage);
-      margin-bottom: 22px;
-    }
-
-    h1 em {
-      color: var(--pink);
-      font-weight: 500;
-    }
-
-    .hero-description {
-      max-width: 470px;
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      background: var(--dark-sage);
-      color: white;
-      padding: 12px 24px;
-      text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: background 0.2s;
-    }
-
-    .button:hover {
-      background: var(--pink);
-    }
-
-    .portrait {
-      width: 100%;
-      max-width: 350px;
-      justify-self: center;
-      border: 10px solid white;
-      outline: 1px solid #d9d6c8;
-      box-shadow: 8px 10px 0 #e5e6d9;
-      transform: rotate(2deg);
-    }
-
-    .portrait img {
-      display: block;
-      width: 100%;
-      height: 420px;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .section {
-      padding: 75px 9%;
-      border-top: 1px solid #e5e2d5;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .section-heading h2 {
-      font-size: 40px;
-      color: var(--dark-sage);
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 10px;
-    }
-
-    .about-content {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .about-content p + p {
-      margin-top: 18px;
-    }
-
-    .details {
-      margin-top: 35px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .detail {
-      border: 1px solid #d9ddce;
-      padding: 9px 16px;
-      color: var(--dark-sage);
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .project {
-      background: #f3f1e7;
-      border: 1px solid #e4e0d2;
-      padding: 28px 23px;
-      transition: transform 0.2s;
-    }
-
-    .project:hover {
-      transform: translateY(-5px);
-    }
-
-    .project-number {
-      color: var(--pink);
-      font-family: "Playfair Display", serif;
-      font-size: 28px;
-    }
-
-    .project h3 {
-      color: var(--dark-sage);
-      font-size: 22px;
-      margin: 12px 0;
-    }
-
-    .project p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .project-tag {
-      display: inline-block;
-      margin-top: 20px;
-      color: var(--sage);
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .contact {
-      text-align: center;
-      background: #eef0e7;
-    }
-
-    .contact h2 {
-      font-size: 42px;
-      color: var(--dark-sage);
-      margin-bottom: 15px;
-    }
-
-    .contact p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
-
-    footer {
-      padding: 22px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-
-    @media (max-width: 700px) {
-      body {
-        padding: 12px;
-      }
-
-      header {
-        flex-direction: column;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 15px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 55px 8%;
-        gap: 40px;
-        text-align: center;
-      }
-
-      .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .portrait {
-        max-width: 280px;
-      }
-
-      .portrait img {
-        height: 340px;
-      }
-
-      .section {
-        padding: 55px 8%;
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+@media (max-width:900px){
+  .hero-grid,.bluehour,.contact-grid,.proj-grid{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+  .collage{column-count:2}
+  .arch{order:-1;width:min(260px,70%);margin-bottom:6px}
+  .arch .note{left:-8px}
+  .bluehour .polaroid{justify-self:center}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .band{padding:78px 20px 84px}
+  .nav-inner{padding-left:14px}
+  .brand{font-size:17px}
+  .links a{padding:8px 10px;font-size:13.5px}
+  .tile-head{padding:18px 16px;gap:12px}
+  .tile-in{margin:0 16px}
+  .proj .tile-head{padding:20px 16px;gap:12px}
+  .proj .tile-in{margin:0 16px}
+  .collage{column-count:1}
+  .collage .polaroid{max-width:340px;margin-left:auto;margin-right:auto}
+  .plus{width:32px;height:32px}
+  .proj .bignum{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 
 <body>
-  <div class="site">
+<a class="skip" href="#about">Skip to content</a>
 
-    <header>
-      <a class="logo" href="#">Simi Kaur</a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div>
-          <p class="eyebrow">Welcome to my little corner of the internet</p>
-          <h1>Curious by nature. <em>Analytical</em> by design.</h1>
-          <p class="hero-description">
-            I'm Simi, a graduate student exploring the intersection of
-            business, data, and consumer behavior. I'm interested in
-            understanding the stories behind the numbers and turning
-            insights into meaningful decisions.
-          </p>
-          <a class="button" href="#projects">Explore my work</a>
-        </div>
-
-        <div class="portrait">
-          <img src="portrait-market.jpg" alt="Simi at Pike Place Market in Seattle">
-        </div>
-      </section>
-
-      <section class="section" id="about">
-        <div class="section-heading">
-          <p class="eyebrow">A little about me</p>
-          <h2>Behind the numbers</h2>
-        </div>
-
-        <div class="about-content">
-          <p>
-            My background is in marketing, customer service, and business.
-            Through those experiences, I've become curious about what
-            influences the way people think, shop, and make decisions.
-          </p>
-          <p>
-            I'm currently pursuing my Master's in Science in Business
-            Analytics at the University of Washington's Foster School
-            of Business. I'm building my skills in SQL, Python, and
-            statistical analysis while exploring how data can help
-            businesses better understand their customers.
-          </p>
-          <p>
-            Outside of school, you'll probably find me exploring Seattle,
-            visiting coffee shops, taking photographs, or getting lost
-            in a good book.
-          </p>
-
-          <div class="details">
-            <span class="detail">UW Foster MSBA</span>
-            <span class="detail">Marketing Background</span>
-            <span class="detail">Seattle, WA</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="projects">
-        <div class="section-heading">
-          <p class="eyebrow">A selection of my work</p>
-          <h2>Projects & explorations</h2>
-          <p>Some things I've been learning, exploring, and working on.</p>
-        </div>
-
-        <div class="projects">
-          <article class="project">
-            <span class="project-number">01</span>
-            <h3>Amazon India</h3>
-            <p>
-              A team project exploring e-commerce order patterns,
-              cancellations, and potential revenue leakage.
-            </p>
-            <span class="project-tag">Business Analytics</span>
-          </article>
-
-          <article class="project">
-            <span class="project-number">02</span>
-            <h3>YouTube Trending</h3>
-            <p>
-              A team project using SQL to explore trending video
-              patterns and engagement across 11 markets.
-            </p>
-            <span class="project-tag">SQL · Data Analysis</span>
-          </article>
-
-          <article class="project">
-            <span class="project-number">03</span>
-            <h3>Coca-Cola Coffee</h3>
-            <p>
-              A team project exploring consumer interest and
-              opportunities for a coffee product.
-            </p>
-            <span class="project-tag">Consumer Insights</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="section contact" id="contact">
-        <p class="eyebrow">Let's connect</p>
-        <h2>I'd love to hear from you.</h2>
-        <p>
-          Thanks for stopping by and taking a look at my work.
-        </p>
-        <p>My contact information will be added here soon.</p>
-      </section>
-    </main>
-
-    <footer>
-      © 2026 SIMI KAUR · MADE WITH CURIOSITY
-    </footer>
-
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Simran <span>Kaur</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#love">Things I love</a>
+      <a href="#contact">Say hi</a>
+    </nav>
   </div>
+</header>
+
+<main class="paper" id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="band band-hero hero" aria-labelledby="h-hero">
+    <div class="sky" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span></div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">hello, nice to meet you</span>
+        <h1 id="h-hero">Hi, I'm <em>Simran.</em></h1>
+        <p class="lede">I'm a coffee nerd, a cloud watcher, and someone who will happily talk for hours. I'm finishing a master's in business analytics at UW, and I'm learning how to turn numbers into things that make a customer's day a little easier.</p>
+        <ul class="facts">
+          <li>Seattle, WA</li>
+          <li>MSBA at UW · June 2027</li>
+          <li>Aiming for marketing &amp; business analyst roles</li>
+        </ul>
+        <div class="btns">
+          <a class="btn" href="#about">Get to know me</a>
+          <a class="btn alt" href="#work">See my work</a>
+        </div>
+      </div>
+      <figure class="arch" style="margin:0">
+        <img width="627" height="1100" src="assets/img/clouds.jpg" alt="Dark, heavy storm clouds rolling across the sky">
+        <figcaption class="note">overcast is my favorite weather</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="band band-about" id="about" aria-labelledby="h-about">
+    <div class="reveal">
+      <span class="eyebrow">a little about me</span>
+      <h2 class="sec-title" id="h-about">The <em>me</em> behind the resume</h2>
+      <p class="sec-lede">Click any card to open it. Start wherever you're curious.</p>
+    </div>
+
+    <div class="tiles reveal">
+      <article class="tile">
+        <button class="tile-head" type="button">
+          <span class="tile-num">01</span>
+          <span><span class="tile-title">How I show up</span><span class="tile-teaser">Every interaction means something to me.</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <p>I'm intentional. A morning coffee order, a teammate asking for help, a messy spreadsheet: I want whoever is on the other side to feel it was done with care.</p>
+          <p>When I commit to something, I give it everything I have, and then I look for what I'd do better next time. Being passionate is my favorite thing about myself, because it means that whatever lands on my plate, I'll find a way to give it my all.</p>
+        </div></div></div>
+      </article>
+
+      <article class="tile">
+        <button class="tile-head" type="button">
+          <span class="tile-num">02</span>
+          <span><span class="tile-title">How I got here</span><span class="tile-teaser">Marketing, numbers, and a lot of people.</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <p>I studied marketing at San Jose State. I enjoyed the coursework so much that when I thought about switching to an accounting degree, I stayed.</p>
+          <p>Then I did two tax internships and found out I really like working with numbers. But I missed the conversations I got in my customer-facing jobs. Analytics is how I get both: the data, and the people it's for.</p>
+        </div></div></div>
+      </article>
+
+      <article class="tile">
+        <button class="tile-head" type="button">
+          <span class="tile-num">03</span>
+          <span><span class="tile-title">Seven years of customer service</span><span class="tile-teaser">It taught me to listen first.</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <p>From packing grocery orders to pulling espresso, I've spent seven years helping people one at a time. It taught me to hear what someone is really asking for, and to notice when it's a little different from what they said.</p>
+          <p>I want my analysis to start from that same place: who is this for, and what would make their day easier?</p>
+        </div></div></div>
+      </article>
+
+      <article class="tile">
+        <button class="tile-head" type="button">
+          <span class="tile-num">04</span>
+          <span><span class="tile-title">Why the MSBA</span><span class="tile-teaser">I wanted the technical side.</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <p>I chose the master's in business analytics at UW to build real technical skills. In my group projects I've used SQL and Python to clean messy data, find the story in it, chart it, and present it to people who weren't in the spreadsheet with us.</p>
+          <p>That last part matters to me as much as the code does.</p>
+        </div></div></div>
+      </article>
+
+      <article class="tile">
+        <button class="tile-head" type="button">
+          <span class="tile-num">05</span>
+          <span><span class="tile-title">What I want to work on</span><span class="tile-teaser">Things that help people choose, and make life easier.</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <p>I want to help market to people in a way that really appeals to them, and to build things that make their lives a bit more efficient.</p>
+          <p>A marketing or business analyst role lets me keep making a difference in a customer's day, just from a different seat than behind the counter.</p>
+        </div></div></div>
+      </article>
+
+      <article class="tile">
+        <button class="tile-head" type="button">
+          <span class="tile-num">06</span>
+          <span><span class="tile-title">Off the clock</span><span class="tile-teaser">Clouds, books, and long conversations.</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <p>Overcast skies, a book that swallows me whole, a conversation that runs long, and a cup of coffee I've thought a little too hard about. That's most of me.</p>
+          <p>There's more (and some photos) in <a class="inline-link" href="#love">Things I love</a>.</p>
+        </div></div></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="band band-work" id="work" aria-labelledby="h-work">
+    <div class="reveal">
+      <span class="eyebrow">what I've made</span>
+      <h2 class="sec-title" id="h-work">Projects, <em>opened up</em></h2>
+      <p class="sec-lede">Three group projects from my master's program. Each one starts with a question and ends with something a business could actually do. Click to open.</p>
+    </div>
+
+    <div class="stack reveal">
+
+      <!-- Amazon -->
+      <article class="tile proj" id="amazon">
+        <button class="tile-head" type="button">
+          <span class="bignum">14.21%<small>cancelled</small></span>
+          <span>
+            <span class="tile-title">Where Amazon India's garment orders were quietly disappearing</span>
+            <span class="tile-teaser">128,969 orders, and a gap worth ₹6.92M. What was behind it?</span>
+            <span class="tags"><span class="tag">Python</span><span class="tag">Data cleaning</span><span class="tag">Data visualization</span><span class="tag pink">Group project</span></span>
+          </span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <div class="proj-grid">
+            <div>
+              <h4>The question</h4>
+              <p>Demand for garments on Amazon India in 2022 looked strong. But 14.21% of orders were cancelled before they ever shipped. That's ₹6.92M of lost revenue, and nearly six times the 2.4% that came back as returns. Where was it leaking, and what should the team do about it?</p>
+
+              <h4>What I did</h4>
+              <p>We started with 128,975 raw rows. We dropped columns that were empty or repeated information, removed 6 duplicates, fixed dates and inconsistent state names, and filled gaps with rules we could explain. Then we built new columns (cancelled or not, promotion used, month, week) and cut the data by fulfillment, shipping, category, state, season and promotion.</p>
+              <!-- EDIT: add one or two sentences about the part you personally worked on -->
+
+              <h4>What we found</h4>
+              <ul>
+                <li>Merchant-fulfilled orders were 30.5% of orders but 46.1% of the lost revenue, with a 17.5% cancellation rate.</li>
+                <li>Two categories, Sets and Kurtas, made up 79.6% of all cancellations.</li>
+                <li>It wasn't seasonal. Orders jumped about 7× in April and the cancellation rate barely moved, staying between 13.3% and 15.5% all year.</li>
+                <li>Orders with a promotion were cancelled 0.37% of the time, versus 36.69% without. We were careful to call that an association, not proof of cause.</li>
+              </ul>
+
+              <h4>What we'd recommend</h4>
+              <p>Hold third-party sellers to stricter delivery standards with real-time inventory sync. Put quality and inventory checks on Sets and Kurtas instead of overhauling the whole catalog. Try targeted promotions on high-risk, full-price items. And strengthen logistics in the south and west, where most revenue comes from, rather than restricting service there.</p>
+
+              <div class="pull">We used AI as a sparring partner, not an answer key. When it suggested dropping the price outliers, we kept them, because they were real premium orders and not errors.</div>
+
+              <h4>The honest caveat</h4>
+              <p>41% of cancelled orders had no recorded amount, so we filled them with ₹0. That means ₹6.92M is a floor. The real loss is probably higher.</p>
+
+              <p class="deck"><a class="btn small" href="https://docs.google.com/presentation/d/12nOowZTR6oaeeFrWuT5YYPTmzTp6q2aHvtbCU_0M160/edit?usp=sharing" target="_blank" rel="noopener">Open the full deck ↗</a></p>
+              <p style="font-size:14.5px;color:var(--ink-soft);margin-top:14px">Group project with Hanna, Harvey, Linglin, Wendy and Youness.</p>
+            </div>
+            <div class="shots">
+              <p class="shots-label">peek at the slides (tap to enlarge)</p>
+              <button class="shot" type="button" data-cap="Where the revenue leaks: from 128,969 orders down to merchant-fulfilled orders"><img width="1200" height="675" src="assets/slides/amazon-1.jpg" alt="Slide showing a funnel from 128,969 total orders to 18,329 cancelled orders to merchant-fulfilled orders as the root cause" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="The financial cost: ₹78.59M potential, ₹6.92M lost"><img width="1200" height="675" src="assets/slides/amazon-2.jpg" alt="Waterfall chart of gross revenue potential, cancelled order loss and net realized revenue" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="Pareto analysis: two categories drive 80% of cancellations"><img width="1200" height="675" src="assets/slides/amazon-3.jpg" alt="Pareto chart of cancellations by category" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="Promotions and cancellations"><img width="1200" height="675" src="assets/slides/amazon-4.jpg" alt="Slide comparing cancellation rates for promoted and unpromoted orders" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="Operational priorities and recommendations"><img width="1200" height="675" src="assets/slides/amazon-5.jpg" alt="Slide listing operational priorities and recommendations" loading="lazy"></button>
+            </div>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- YouTube -->
+      <article class="tile proj" id="youtube">
+        <button class="tile-head" type="button">
+          <span class="bignum">11<small>countries</small></span>
+          <span>
+            <span class="tile-title">What YouTube's trending page says about what people really watch</span>
+            <span class="tile-teaser">Being on the shelf isn't the same as being watched, loved, or paid.</span>
+            <span class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">Data cleaning</span><span class="tag pink">Group project</span></span>
+          </span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <div class="proj-grid">
+            <div>
+              <h4>The question</h4>
+              <p>YouTube's trending list shows what gets put on the shelf in each country. But does a video being on the shelf mean people watch it, engage with it, or that its creator gets paid? We compared trending data from 11 countries to find out.</p>
+
+              <h4>What I did</h4>
+              <p>We cleaned the data before and inside MySQL. My favorite problem: we first combined every country's table with <code>UNION ALL</code>, and MySQL dropped the connection because the intermediate table was so big. So we flipped it. We aggregated each country on its own first, then combined the much smaller results.</p>
+              <!-- EDIT: add one or two sentences about the part you personally worked on -->
+
+              <h4>What we found</h4>
+              <ul>
+                <li>India has the highest total trending views, Canada edges out the United States, and Japan and South Korea sit at the bottom.</li>
+                <li>Comedy is the near-universal engagement champion. Music is the favorite in East Asia and Russia, and India is the only gaming market.</li>
+                <li>Entertainment has huge reach but weaker engagement. Gaming has the highest like rate despite less reach. News &amp; Politics gets few likes but a lot of comments.</li>
+                <li>Pets &amp; Animals was linked to higher creator earnings, but the result wasn't statistically significant and leaned heavily on Japan, so we treated it as a direction, not a conclusion.</li>
+              </ul>
+
+              <div class="pull">Trending doesn't equal success. What gets on the shelf, what gets watched, what gets engaged with, and what actually pays are four different signals that only partly overlap.</div>
+
+              <h4>What I'd look at next</h4>
+              <p>Watch time and retention, revenue and CPM by category and country, viewer demographics, and population and internet access, so countries of very different sizes can be compared fairly.</p>
+
+              <p class="deck"><a class="btn small" href="https://docs.google.com/presentation/d/1RVct1AkFDxEv4a9-hdHCoWBAO4mzNPewdtZKdyVcuzM/edit?slide=id.g3f71850064d_2_71#slide=id.g3f71850064d_2_71" target="_blank" rel="noopener">Open the full deck ↗</a></p>
+              <p style="font-size:14.5px;color:var(--ink-soft);margin-top:14px">Group project with Harvey, Linglin, Wendy and Youness.</p>
+            </div>
+            <div class="shots">
+              <p class="shots-label">peek at the slides (tap to enlarge)</p>
+              <button class="shot" type="button" data-cap="Country shows: total trending views by country"><img width="1200" height="676" src="assets/slides/youtube-1.jpg" alt="World map shaded by total trending views, with India highest" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="Country loves: like-to-view ratio and top category by country"><img width="1200" height="676" src="assets/slides/youtube-2.jpg" alt="World map showing the engagement leader by country" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="Trending presence versus audience reach by category"><img width="1200" height="676" src="assets/slides/youtube-3.jpg" alt="Chart comparing trending share to views share for each video category" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="Audience engagement by category"><img width="1200" height="676" src="assets/slides/youtube-4.jpg" alt="Bubble chart of likes and comments per category" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="Strategy value: strengths, weaknesses, opportunities, threats"><img width="1200" height="676" src="assets/slides/youtube-5.jpg" alt="Four-part slide on strategy value for creators" loading="lazy"></button>
+            </div>
+          </div>
+        </div></div></div>
+      </article>
+
+      <!-- Coca-Cola -->
+      <article class="tile proj" id="coke">
+        <button class="tile-head" type="button">
+          <span class="bignum">80%<small>said yes</small></span>
+          <span>
+            <span class="tile-title">Giving Coca-Cola with Coffee a second chance</span>
+            <span class="tile-teaser">Most trial users said they'd buy it. So why didn't it stick?</span>
+            <span class="tags"><span class="tag">Competitive strategy</span><span class="tag">Market analysis</span><span class="tag">Business model</span><span class="tag pink">Group project</span></span>
+          </span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <div class="proj-grid">
+            <div>
+              <h4>The question</h4>
+              <p>80% of trial users said they would buy Coca-Cola with Coffee, and it still didn't last. Was the idea wrong, or was it the way the product was launched?</p>
+
+              <h4>Our read</h4>
+              <p>The concept failed, but not necessarily the need. Trying it once didn't turn into loyalty. People weren't sure if it was a soda, an energy drink, or a coffee. And one fixed formula doesn't fit everyone's taste, even though coffee is one of the most personal things people buy.</p>
+              <!-- EDIT: add one or two sentences about the part you personally worked on -->
+
+              <h4>The plan</h4>
+              <ul>
+                <li><strong>Pick a moment.</strong> Aim at the afternoon pick-me-up: students and young professionals who like both coffee and soda and want something colder than another cup.</li>
+                <li><strong>Let people build it.</strong> On Coca-Cola Freestyle machines, customers choose their own coffee-to-cola ratio.</li>
+                <li><strong>Watch what they actually do.</strong> Use real choices, not survey answers, to find the winning formula before going big.</li>
+                <li><strong>Start small.</strong> Pilot in restaurants, universities, offices and fast-casual spots, then scale what works.</li>
+              </ul>
+
+              <div class="pull">The best way to find out what people want is to let them show you.</div>
+
+              <h4>What could go wrong</h4>
+              <p>Low repeat purchase, weak differentiation, and rising operating costs. We planned to track repeat purchase rate instead of trial sales, differentiate on the afternoon occasion, and confirm the unit economics in small pilots before expanding.</p>
+
+              <p style="font-size:14.5px;color:var(--ink-soft);margin-top:18px">Group project with Hanna, Harvey, Linglin, Wendy and Youness.</p>
+            </div>
+            <div class="shots">
+              <p class="shots-label">peek at the slides (tap to enlarge)</p>
+              <button class="shot" type="button" data-cap="Project motivation: the concept failed, not necessarily the need"><img width="1200" height="675" src="assets/slides/coke-1.jpg" alt="Slide saying the concept failed but not necessarily the need, with 80% said they would buy" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="The market problem: expand the wedge, don't straddle it"><img width="1200" height="675" src="assets/slides/coke-2.jpg" alt="Slide with a wedge diagram on clear positioning, Freestyle customization and functional demand" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="New strategy: afternoon energy without another coffee"><img width="1200" height="675" src="assets/slides/coke-3.jpg" alt="Slide on the target customer: students and young professionals" loading="lazy"></button>
+              <button class="shot" type="button" data-cap="The business model"><img width="1200" height="675" src="assets/slides/coke-4.jpg" alt="Business model canvas slide" loading="lazy"></button>
+            </div>
+          </div>
+        </div></div></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="band band-exp" id="experience" aria-labelledby="h-exp">
+    <div class="reveal">
+      <span class="eyebrow">where I've worked</span>
+      <h2 class="sec-title" id="h-exp">Behind the counter, <em>and behind the spreadsheet</em></h2>
+      <p class="sec-lede">A mix of coffee shops, a grocery store, and two tax offices. They taught me different things, and I use all of them.</p>
+    </div>
+
+    <div class="stack reveal">
+      <article class="tile job">
+        <button class="tile-head" type="button">
+          <span><span class="when">Dec 2025 – Jun 2026</span><span class="tile-title">Barista II · Moonwake Coffee Roasters</span><span class="where">Saratoga, CA</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <ul>
+            <li>Learned each roast and single-origin bean well, including origin, roast level and flavor notes, so I could recommend something that fit the person in front of me.</li>
+            <li>Recognized by management for being reliable, keeping quality up on both espresso and pour over without needing someone to check on me.</li>
+          </ul>
+        </div></div></div>
+      </article>
+
+      <article class="tile job">
+        <button class="tile-head" type="button">
+          <span><span class="when">Oct 2023 – Dec 2025</span><span class="tile-title">Barista · Blue Bottle Coffee</span><span class="where">San Jose, CA</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <ul>
+            <li>Trained and onboarded new baristas across 3 locations, keeping preparation and service standards consistent on each team.</li>
+            <li>Adapted to different teams and workflows while keeping quality and the small details right in busy, high-volume shops.</li>
+          </ul>
+        </div></div></div>
+      </article>
+
+      <article class="tile job">
+        <button class="tile-head" type="button">
+          <span><span class="when">Jun – Aug 2023</span><span class="tile-title">State &amp; Local Tax Intern · Baker Tilly</span><span class="where">San Jose, CA</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <ul>
+            <li>Organized and analyzed client data in tax software so records stayed accurate through complicated compliance requirements.</li>
+            <li>Researched tax regulations and turned what I found into clear, written recommendations.</li>
+          </ul>
+        </div></div></div>
+      </article>
+
+      <article class="tile job">
+        <button class="tile-head" type="button">
+          <span><span class="when">Jan – Apr 2023</span><span class="tile-title">Tax Intern · Johanson &amp; Yau</span><span class="where">Campbell, CA</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <ul>
+            <li>Reviewed and organized client financial and tax documents to prepare computations, work papers and schedules for tax filings.</li>
+            <li>Researched tax regulations and used what I learned to support recommendations and client outcomes.</li>
+          </ul>
+        </div></div></div>
+      </article>
+
+      <article class="tile job">
+        <button class="tile-head" type="button">
+          <span><span class="when">Dec 2020 – Feb 2023</span><span class="tile-title">In-Store Shopper · Whole Foods Market</span><span class="where">Santa Clara, CA</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="tile-body"><div class="tile-clip"><div class="tile-in">
+          <ul>
+            <li>Earned Elite Shopper recognition for high productivity and accuracy, picking and organizing up to 100 online orders a day.</li>
+            <li>Coordinated product substitutions and order details to hit delivery targets during the busiest hours.</li>
+          </ul>
+        </div></div></div>
+      </article>
+    </div>
+
+    <div class="toolbox reveal">
+      <h3>In my <em>toolbox</em></h3>
+      <div class="group">
+        <span class="group-label">things I code and calculate with</span>
+        <div class="chips">
+          <span class="chip">SQL <small>intermediate</small></span>
+          <span class="chip">Python <small>intermediate</small></span>
+          <span class="chip">Excel <small>UW Foster Excel Credential</small></span>
+          <span class="chip">Microsoft Office</span>
+        </div>
+      </div>
+      <div class="group">
+        <span class="group-label">things I do with data</span>
+        <div class="chips">
+          <span class="chip p">Data cleaning</span>
+          <span class="chip p">Data visualization</span>
+          <span class="chip p">Trend analysis</span>
+          <span class="chip p">Statistical analysis</span>
+          <span class="chip p">Regression analysis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THINGS I LOVE ============ -->
+  <section class="band band-love" id="love" aria-labelledby="h-love">
+    <div class="stars" aria-hidden="true" id="stars"></div>
+    <div class="love-wrap">
+      <div class="reveal">
+        <span class="eyebrow">the rest of me</span>
+        <h2 class="sec-title" id="h-love" style="color:#fff">Things I <em>love</em></h2>
+      </div>
+      <p class="say reveal">I love clouds and overcast so much. I'm a weather enthusiast, and <b>I shine in gloomy weather.</b></p>
+
+      <div class="bluehour reveal">
+        <div class="words">
+          <span class="eyebrow">my favorite time of day</span>
+          <h3>Blue <em>hour</em></h3>
+          <p>My favorite time of day is blue hour, which at its peak only lasts about 30 minutes. I absolutely adore it, and though there's importance in living fluidly, I am reminded of just how precious the time we have is.</p>
+          <p>If I am lucky to catch blue hour, I spend that moment completely in awe of its beauty and rarity. It's almost like the sea is flipped upside down and I am looking up at endless possibilities. I feel a great sense of nostalgia, but also what can be.</p>
+        </div>
+        <button class="polaroid mine arch-top" type="button" data-cap="Seattle from the water at blue hour"><img width="825" height="1100" src="assets/img/ferry.jpg" alt="Seattle's skyline lit on the horizon from the back of a ferry at dusk, under a deep blue sky" loading="lazy"><span class="cap">Seattle from the water</span></button>
+      </div>
+
+      <div class="collage reveal">
+        <button class="polaroid" type="button" data-cap="A book, a cup, nowhere to be"><img width="736" height="981" src="assets/img/coffee-book.jpg" alt="A cup of black coffee resting on an open book" loading="lazy"><span class="cap">A book, a cup, nowhere to be</span></button>
+        <button class="polaroid" type="button" data-cap="Rain, a candle, and the trees outside"><img width="1100" height="367" src="assets/img/window.jpg" alt="A window at dusk looking out at wet green trees, with a lit candle on the sill" loading="lazy"><span class="cap">Rain, a candle, and the trees</span></button>
+        <button class="polaroid mine" type="button" data-cap="Little green things"><img width="825" height="1100" src="assets/img/bush.jpg" alt="A bright green leafy hedge growing beside a grey road" loading="lazy"><span class="cap">Little green things</span></button>
+        <button class="polaroid" type="button" data-cap="Big sky days"><img width="1100" height="1100" src="assets/img/blue-hour.jpg" alt="Dark blue clouds and bare tree branches in the twilight sky" loading="lazy"><span class="cap">Big sky days</span></button>
+        <button class="polaroid" type="button" data-cap="Before the rain"><img width="1100" height="461" src="assets/img/storm-trees.jpg" alt="Tree silhouettes under heavy storm clouds" loading="lazy"><span class="cap">Before the rain</span></button>
+        <button class="polaroid" type="button" data-cap="Flowers on a grey day"><img width="619" height="1100" src="assets/img/tulips.jpg" alt="Pink tulips wrapped in paper on a stone path, scattered with autumn leaves" loading="lazy"><span class="cap">Flowers on a grey day</span></button>
+        <button class="polaroid" type="button" data-cap="Something sweet"><img width="887" height="1100" src="assets/img/tart.jpg" alt="A heart-shaped blueberry tart on a table beside a magazine" loading="lazy"><span class="cap">Something sweet</span></button>
+        <button class="polaroid" type="button" data-cap="Jam hearts"><img width="480" height="640" src="assets/img/cookies.jpg" alt="Heart-shaped jam cookies on baking paper" loading="lazy"><span class="cap">Jam hearts</span></button>
+        <button class="polaroid" type="button" data-cap="A field I'd like to get lost in"><img width="619" height="1100" src="assets/img/meadow.jpg" alt="A painted meadow full of small pink and white flowers" loading="lazy"><span class="cap">A field to get lost in</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="band band-contact" id="contact" aria-labelledby="h-contact">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">come say hi</span>
+        <h2 class="sec-title" id="h-contact">Let's <em>talk.</em></h2>
+        <p>If you made it this far, I'd really like to hear from you, whether it's about a role, a project, or just a really good cup of coffee.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:simran.kaur8583@gmail.com"><span>Email me<small>simran.kaur8583@gmail.com</small></span><span class="go">→</span></a>
+        <a href="https://www.linkedin.com/in/simran-kaur3978" target="_blank" rel="noopener"><span>LinkedIn<small>simran-kaur3978</small></span><span class="go">↗</span></a>
+        <a href="assets/Simran_Kaur_Resume.pdf" target="_blank" rel="noopener"><span>My resume<small>PDF, one page</small></span><span class="go">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-foot last" aria-label="Footer">
+    <p>made with a lot of coffee and a little overcast sky</p>
+    <small>© <span id="yr">2026</span> Simran Kaur · Seattle, WA</small>
+    <span class="tail" aria-hidden="true"></span>
+  </section>
+
+</main>
+
+<dialog id="lb" aria-label="Enlarged image">
+  <div class="lb">
+    <button type="button" id="lb-close" aria-label="Close">×</button>
+    <img id="lb-img" alt="">
+    <p id="lb-cap"></p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  /* click-to-expand tiles */
+  var tiles=[].slice.call(document.querySelectorAll('.tile'));
+  tiles.forEach(function(t,i){
+    var btn=t.querySelector('.tile-head'), body=t.querySelector('.tile-body');
+    var id='tile-'+(i+1); body.id=id; body.setAttribute('role','region');
+    btn.setAttribute('aria-controls',id); btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click',function(){ toggle(t); });
+  });
+  function toggle(t,force){
+    var open = force===undefined ? !t.classList.contains('open') : force;
+    t.classList.toggle('open',open);
+    t.querySelector('.tile-head').setAttribute('aria-expanded',open?'true':'false');
+  }
+  /* open a project directly from a link like #amazon */
+  function openFromHash(){
+    var h=location.hash.slice(1); if(!h) return;
+    var el=document.getElementById(h);
+    if(el && el.classList.contains('tile')){ toggle(el,true); setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60); }
+  }
+  window.addEventListener('hashchange',openFromHash); openFromHash();
+
+  /* lightbox */
+  var dlg=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  function openLb(el){
+    var img=el.querySelector('img'); lbImg.src=img.currentSrc||img.src; lbImg.alt=img.alt; lbCap.textContent=el.getAttribute('data-cap')||'';
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  }
+  document.querySelectorAll('.shot,.polaroid').forEach(function(b){ b.addEventListener('click',function(){openLb(b)}); });
+  document.getElementById('lb-close').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+
+  /* scroll reveal */
+  var rev=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+    rev.forEach(function(r){io.observe(r)});
+  } else { rev.forEach(function(r){r.classList.add('in')}); }
+
+  /* nav highlight */
+  var links=[].slice.call(document.querySelectorAll('.links a'));
+  var map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('active')}); var a=map[e.target.id]; if(a) a.classList.add('active'); } });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(map).forEach(function(id){ var s=document.getElementById(id); if(s) so.observe(s); });
+  }
+
+  /* stars for blue hour */
+  var st=document.getElementById('stars'), f='';
+  for(var i=0;i<46;i++){
+    f+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;animation-delay:-'+(Math.random()*4).toFixed(1)+'s;animation-duration:'+(3+Math.random()*3).toFixed(1)+'s"></i>';
+  }
+  st.innerHTML=f;
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
-
