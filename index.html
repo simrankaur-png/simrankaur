@@ -1,1 +1,445 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simi Kaur | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sage: #7c8b70;
+      --dark-sage: #465743;
+      --cream: #fbf8ef;
+      --pink: #d99b9b;
+      --ink: #393c32;
+      --muted: #77786d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #e9eadf;
+      background-image: url("floral-background.jpg");
+      background-repeat: repeat;
+      background-size: 420px auto;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+      padding: 35px 18px;
+    }
+
+    .site {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--cream);
+      border: 1px solid #d8d9c9;
+      box-shadow: 0 12px 40px rgba(53, 62, 44, 0.12);
+    }
+
+    header {
+      padding: 25px 7%;
+      border-bottom: 1px solid #e5e2d5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      color: var(--dark-sage);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: var(--pink);
+    }
+
+    .hero {
+      padding: 85px 9%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(44px, 6vw, 70px);
+      color: var(--dark-sage);
+      margin-bottom: 22px;
+    }
+
+    h1 em {
+      color: var(--pink);
+      font-weight: 500;
+    }
+
+    .hero-description {
+      max-width: 470px;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--dark-sage);
+      color: white;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: var(--pink);
+    }
+
+    .portrait {
+      width: 100%;
+      max-width: 350px;
+      justify-self: center;
+      border: 10px solid white;
+      outline: 1px solid #d9d6c8;
+      box-shadow: 8px 10px 0 #e5e6d9;
+      transform: rotate(2deg);
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .section {
+      padding: 75px 9%;
+      border-top: 1px solid #e5e2d5;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-size: 40px;
+      color: var(--dark-sage);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .about-content {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about-content p + p {
+      margin-top: 18px;
+    }
+
+    .details {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail {
+      border: 1px solid #d9ddce;
+      padding: 9px 16px;
+      color: var(--dark-sage);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project {
+      background: #f3f1e7;
+      border: 1px solid #e4e0d2;
+      padding: 28px 23px;
+      transition: transform 0.2s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-number {
+      color: var(--pink);
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+    }
+
+    .project h3 {
+      color: var(--dark-sage);
+      font-size: 22px;
+      margin: 12px 0;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--sage);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .contact {
+      text-align: center;
+      background: #eef0e7;
+    }
+
+    .contact h2 {
+      font-size: 42px;
+      color: var(--dark-sage);
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 12px;
+      }
+
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 8%;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .portrait {
+        max-width: 280px;
+      }
+
+      .portrait img {
+        height: 340px;
+      }
+
+      .section {
+        padding: 55px 8%;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site">
+
+    <header>
+      <a class="logo" href="#">Simi Kaur</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Welcome to my little corner of the internet</p>
+          <h1>Curious by nature. <em>Analytical</em> by design.</h1>
+          <p class="hero-description">
+            I'm Simi, a graduate student exploring the intersection of
+            business, data, and consumer behavior. I'm interested in
+            understanding the stories behind the numbers and turning
+            insights into meaningful decisions.
+          </p>
+          <a class="button" href="#projects">Explore my work</a>
+        </div>
+
+        <div class="portrait">
+          <img src="portrait-market.jpg" alt="Simi at Pike Place Market in Seattle">
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">A little about me</p>
+          <h2>Behind the numbers</h2>
+        </div>
+
+        <div class="about-content">
+          <p>
+            My background is in marketing, customer service, and business.
+            Through those experiences, I've become curious about what
+            influences the way people think, shop, and make decisions.
+          </p>
+          <p>
+            I'm currently pursuing my Master's in Science in Business
+            Analytics at the University of Washington's Foster School
+            of Business. I'm building my skills in SQL, Python, and
+            statistical analysis while exploring how data can help
+            businesses better understand their customers.
+          </p>
+          <p>
+            Outside of school, you'll probably find me exploring Seattle,
+            visiting coffee shops, taking photographs, or getting lost
+            in a good book.
+          </p>
+
+          <div class="details">
+            <span class="detail">UW Foster MSBA</span>
+            <span class="detail">Marketing Background</span>
+            <span class="detail">Seattle, WA</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-heading">
+          <p class="eyebrow">A selection of my work</p>
+          <h2>Projects & explorations</h2>
+          <p>Some things I've been learning, exploring, and working on.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project">
+            <span class="project-number">01</span>
+            <h3>Amazon India</h3>
+            <p>
+              A team project exploring e-commerce order patterns,
+              cancellations, and potential revenue leakage.
+            </p>
+            <span class="project-tag">Business Analytics</span>
+          </article>
+
+          <article class="project">
+            <span class="project-number">02</span>
+            <h3>YouTube Trending</h3>
+            <p>
+              A team project using SQL to explore trending video
+              patterns and engagement across 11 markets.
+            </p>
+            <span class="project-tag">SQL · Data Analysis</span>
+          </article>
+
+          <article class="project">
+            <span class="project-number">03</span>
+            <h3>Coca-Cola Coffee</h3>
+            <p>
+              A team project exploring consumer interest and
+              opportunities for a coffee product.
+            </p>
+            <span class="project-tag">Consumer Insights</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <p class="eyebrow">Let's connect</p>
+        <h2>I'd love to hear from you.</h2>
+        <p>
+          Thanks for stopping by and taking a look at my work.
+        </p>
+        <p>My contact information will be added here soon.</p>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 SIMI KAUR · MADE WITH CURIOSITY
+    </footer>
+
+  </div>
+</body>
+</html>
+
